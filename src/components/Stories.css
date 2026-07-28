@@ -1,0 +1,71 @@
+/* ── Stories ────────────────────────────────────────────────────────────── */
+.stories__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.story-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.story-card__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.story-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.story-card:hover .story-card__image img {
+  transform: scale(1.04);
+}
+
+.story-card__body {
+  padding: 1.5rem;
+}
+
+.story-card__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.story-card__desc {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.story-card__link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-amber);
+  display: inline-block;
+}
+
+.story-card__link:hover {
+  color: var(--color-amber-hover);
+}
+
+@media (max-width: 640px) {
+  .stories__grid {
+    grid-template-columns: 1fr;
+  }
+}
